@@ -1,0 +1,48 @@
+# 打 x-cmd 主程序的 deb，并自行创建 release。
+#
+# 触发：workflow_dispatch（需要 write 权限）
+# 零 uses: —— 不用任何 action，容器与工具都是现成的。
+#
+# 产出：release 里的 x-cmd_<版本>_all.deb，
+#       同时放进 pool/main/x/x-cmd/（索引那一步会扫到它）。
+name: build-deb-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "x-cmd 版本（对应 x-cmd/x-cmd 的 v<版本> tag）"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: 装工具
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq dpkg-dev binutils curl
+
+      - name: 打 deb
+        run: ./tools/build-deb.sh "${{ inputs.version }}" "$GITHUB_WORKSPACE/dist"
+
+      - name: 放入 pool
+        run: |
+          mkdir -p pool/main/x/x-cmd
+          # 只留最新版本（索引里同时挂多个版本没有意义）
+          rm -f pool/main/x/x-cmd/x-cmd_*.deb
+          cp dist/x-cmd_${{ inputs.version }}_all.deb pool/main/x/x-cmd/
+
+      - name: 建 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ inputs.version }}" \
+            "dist/x-cmd_${{ inputs.version }}_all.deb" \
+            --title "x-cmd ${{ inputs.version }}" \
+            --notes "由 build-deb-release workflow 从 x-cmd/x-cmd 源码构建" \
+            || gh release upload "v${{ inputs.version }}" \
+                 "dist/x-cmd_${{ inputs.version }}_all.deb" --clobber
