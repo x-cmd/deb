@@ -1,0 +1,52 @@
+# 给本仓的索引签名。
+#
+# 零 uses: —— 不用任何 action（含自家的），也没有第三方供应链面；
+# workflow 就是纯 shell，人人可读可审。
+#
+# 触发：只有 workflow_dispatch（需要 write 权限，陌生人触发不了）
+#      —— 不用 issue_comment / pull_request_target（公开仓里任何人都能触发，那等于把钥匙摆在陌生人面前）
+#
+# 密钥：environment 级 secret X_CMD_SIGN_KEY（armored GPG 私钥）
+#      签名 job 声明 environment: signing → 可在仓库设置里加"required reviewers"当人工闸门
+name: sign-index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    environment: signing
+    permissions:
+      contents: write
+    steps:
+      - name: 装工具
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq apt-utils createrepo-c
+
+      - name: 取源码（代替 actions/checkout）
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: 生成索引
+        run: ./tools/make-index.sh
+
+      - name: 签名
+        run: |
+          ./tools/sign.sh detach dists/stable/Release.gpg dists/stable/Release
+          ./tools/sign.sh clear  dists/stable/InRelease dists/stable/Release
+
+      - name: 提交
+        run: |
+          git config user.name "edwinjhlee"
+          git config user.email "edwin.jh.lee@gmail.com"
+          git add -A
+          git commit -m "签名：更新索引" || exit 0
+          git push origin HEAD:main
