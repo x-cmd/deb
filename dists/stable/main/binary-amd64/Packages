@@ -1,12 +1,27 @@
 Package: x-cmd
-Version: 0.9.9
 Architecture: all
+Version: 0.9.9
 Maintainer: Li Junhao <l@x-cmd.com>
 Filename: pool/main/x/x-cmd/x-cmd_0.9.9_all.deb
 Size: 4360540
 MD5sum: ad1fc276deb13675071ab29ac1f8e3d6
 SHA1: d8fedbd604ce48ac24dae3acea9987cc8081cee1
 SHA256: 0e0e24f1d67bf69a3f748f8b1c75e091381292a81ebe87b4f2290859dc40a3a9
+SHA512: cef6df22de47bcad617d47905d9230f5af69358f2a6b183e731cfff45090fcc8c47e8233938f9d46ae2b16dc32a08476adafefb5d55b9c8e9a0641442d93bc4c
 Homepage: https://www.x-cmd.com
 Description: Ultimate Integration of POSIX SHELL AWK. A super weapon built for the super engineer
+
+Package: x-resvg
+Architecture: amd64
+Version: 1.0.0~dev
+Maintainer: x-cmd <admin@x-cmd.com>
+Filename: pool/main/x/x-resvg/x-resvg_1.0.0~dev_amd64.deb
+Size: 2281326
+MD5sum: e9ec036760ef644f2fab6192bc0bb24d
+SHA1: 1e0537db3e5d412ae9517048b44ed891cbfa5f45
+SHA256: 9f2c96f10441e8a2eb8c3ac9d8f3b872dc1d09bb5d5abbe76d9215369a227080
+SHA512: 7d75c0f71874073b0534b35e19c2dbc51640b98af1dadf3cff645ffb1b4e794a8be73972bc546084b26d3751e40d92f4699ed33823fee65f23692d0fcf56a889
+Homepage: https://github.com/linebender/resvg
+Description: SVG renderer — rasterizes SVG to PNG/PDF; a Rust core with shims for several hosts.
+X-Cmd-Bin: resvg usvg
 
