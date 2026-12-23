@@ -1,5 +1,6 @@
 {
   "deb": {
-    "pool/main/z/zhhz/zhhz_0.8.4_amd64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/zhhz_0.8.4_amd64.deb"
+    "pool/main/z/zhhz/zhhz_0.8.4_amd64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/zhhz_0.8.4_amd64.deb",
+    "probe/pool/main/z/zhhz/zhhz_0.8.4_amd64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/zhhz_0.8.4_amd64.deb"
   }
 }
