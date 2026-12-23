@@ -1,0 +1,9 @@
+Package: zhhz
+Version: 0.8.4
+Architecture: amd64
+Maintainer: x-cmd <admin@x-cmd.com>
+Filename: pool/main/z/zhhz/zhhz_0.8.4_amd64.deb
+Size: 701664
+SHA256: d20c1756cd671619a81a24561feb7019cebb28b0310e74f3715e03f0b8923e6b
+Homepage: https://github.com/ljh-sh/zhhz
+Description: probe
