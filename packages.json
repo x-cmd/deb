@@ -9,6 +9,8 @@
     "pool/main/x/x-cmd/x-cmd_0.9.9_all.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/x-cmd_0.9.9_all.deb",
     "pool/main/x/x-resvg-1.0.0~dev/x-resvg_1.0.0~dev_arm64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/x-resvg_1.0.0.dev_arm64.deb",
     "pool/main/x/x-resvg/x-resvg_1.0.0~dev_amd64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/x-resvg_1.0.0.dev_amd64.deb",
-    "pool/main/x/x-resvg/x-resvg_1.0.0~dev_arm64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/x-resvg_1.0.0.dev_arm64.deb"
+    "pool/main/x/x-resvg/x-resvg_1.0.0~dev_arm64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/x-resvg_1.0.0.dev_arm64.deb",
+    "pool/main/z/zhhz/zhhz_0.8.4_amd64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/zhhz_0.8.4_amd64.deb",
+    "pool/main/z/zhhz/zhhz_0.8.4_arm64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/zhhz_0.8.4_arm64.deb"
   }
 }

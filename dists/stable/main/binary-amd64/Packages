@@ -70,3 +70,18 @@ Homepage: https://github.com/linebender/resvg
 Description: SVG renderer — rasterizes SVG to PNG/PDF; a Rust core with shims for several hosts.
 X-Cmd-Bin: resvg usvg
 
+Package: zhhz
+Architecture: amd64
+Version: 0.8.4
+Priority: optional
+Section: utils
+Maintainer: Li Junhao <l@x-cmd.com>
+Filename: pool/main/z/zhhz/zhhz_0.8.4_amd64.deb
+Size: 637552
+MD5sum: 4ee831cb0da33f3a5f6c68ae386cc5e4
+SHA1: e10ebbed5973db2ac100b96514517a29a7447492
+SHA256: e784d1dd293a948012fad1eae86f121f38d774f23bef54455eaaf17c28711aaf
+SHA512: 7a64e97691f8fc28f5f3dfea020566626af6780bc1af0db1570297c98bc613236db34491d9761da001fc9edd859ed0d2016ca8f0a1c450da5f65ef5bbef6a376
+Homepage: https://www.x-cmd.com
+Description: Self-contained Simplified/Traditional Chinese converter
+
