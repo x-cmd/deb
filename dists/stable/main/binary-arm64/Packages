@@ -13,6 +13,21 @@ SHA512: 5e8bfe2d7f6144934003b3f6c6e32b59a09011da9769136b0f89807d627ddea382832956
 Homepage: https://www.x-cmd.com
 Description: Speed-pin the fastest edge IPs to your /etc/hosts
 
+Package: spinip
+Architecture: arm64
+Version: 0.4.1
+Priority: optional
+Section: utils
+Maintainer: Li Junhao <l@x-cmd.com>
+Filename: pool/main/s/spinip/spinip_0.4.1_arm64.deb
+Size: 402648
+MD5sum: a7e86514342b8b3052c6afb6c05040fc
+SHA1: 9c631fdc9a9ef18ed2c8c1b41903cdaa6a6df853
+SHA256: 83e4107c3b54e47f95fddf61ec6edff3003ae321f022803251598813e2ef21a2
+SHA512: ef575dd63ed3377c621ff55acbb30877bec975101551c0c636dbd125a83abca24017028fbbd81802c346d8578d850111463230b628eafebcdc948589841d8469
+Homepage: https://www.x-cmd.com
+Description: Speed-pin the fastest edge IPs to your /etc/hosts
+
 Package: token-actuary
 Architecture: arm64
 Version: 0.1.2
