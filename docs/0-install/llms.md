@@ -1,6 +1,6 @@
 ---
 name: 0-install
-description: Install x-cmd via the official APT repository on Debian and Ubuntu. One-line install, verification, and the `[trusted=yes]` rationale for the unsigned repo.
+description: Install x-cmd (plus spinip, token-actuary and zhhz) via the official APT repository on Debian and Ubuntu. One-line install, how to use each package, verification, and the `[trusted=yes]` rationale for the unsigned repo.
 type: how-to
 ---
 
@@ -26,6 +26,24 @@ core_steps:
     description: Confirm x-cmd is on PATH and reports the expected version.
     command: x --version
     expected_output: "0.9.9 or newer"
+
+  - name: install-other-packages
+    description: |
+      The repository also carries `spinip` (0.4.1), `token-actuary` (0.1.2)
+      and `zhhz` (0.8.4) for amd64/arm64 — install them with plain
+      `apt install <name>`, or pin a version with `<name>=<version>`.
+    command: |
+      sudo apt install -y spinip token-actuary zhhz
+      sudo apt install -y spinip=0.3.0
+
+  - name: use-x-cmd
+    description: |
+      x-cmd is a POSIX shell library: it works in new shells immediately,
+      and in the current shell after sourcing `~/.x-cmd.root/X`.
+    command: |
+      x --version
+      . ~/.x-cmd.root/X
+      x --help
 
   - name: manual-install-alternative
     description: |

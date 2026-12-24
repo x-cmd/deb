@@ -59,6 +59,74 @@ sudo apt install -y x-cmd
 片段。通过 `install -m 0644` 管道送到标准 APT 路径，权限也
 是对的。
 
+## 能装什么
+
+这个仓现在有四个包：
+
+| 包 | 版本 | 架构 | 干什么 |
+| --- | --- | --- | --- |
+| `x-cmd` | 0.9.9 | all | x-cmd 本体：一千多个命令行工具的引导器（POSIX shell 库） |
+| `spinip` | 0.4.1 | amd64 / arm64 | 把最快的边缘 IP 钉进 `/etc/hosts`（零守护进程的 Zig CLI） |
+| `token-actuary` | 0.1.2 | amd64 / arm64 | 审计 LLM API 的 token 与用量 |
+| `zhhz` | 0.8.4 | amd64 / arm64 | 简繁转换（纯 Rust 重写的 OpenCC） |
+
+```sh
+sudo apt install -y x-cmd          # 本体
+sudo apt install -y spinip         # 钉 IP
+sudo apt install -y token-actuary  # token 审计
+sudo apt install -y zhhz           # 简繁转换
+```
+
+装指定版本（索引里留着历史版本）：
+
+```sh
+sudo apt install -y spinip=0.3.0
+```
+
+## 怎么用
+
+### x-cmd（本体）
+
+装完在**新开的 shell** 里可用：
+
+```sh
+x --version
+x --help
+```
+
+要在当前 shell 里立刻用（不重开终端）：
+
+```sh
+. ~/.x-cmd.root/X
+```
+
+之后 `x <命令>` 就能调用上千个工具，比如 `x gh`、`x jq`、`x curl`。
+
+### spinip（钉 IP）
+
+零守护进程：跑一次，测出各边缘节点的速度，把最快的写进 `/etc/hosts`。
+
+```sh
+spinip --version
+spinip --help
+```
+
+⚠️ 它会**改 `/etc/hosts`**，需要 root；先用 dry-run 之类的选项先看。
+
+### token-actuary（token 审计）
+
+```sh
+token-actuary --version
+token-actuary --help
+```
+
+### zhhz（简繁转换）
+
+```sh
+zhhz --from cn-s --to cn-tw <<< '简体中文'   # → 簡體中文
+zhhz --help
+```
+
 ## 安装内容
 
 | 项 | 值 |

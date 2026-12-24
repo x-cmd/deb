@@ -44,6 +44,118 @@ x --version
 
 ---
 
+## What you can install
+
+This repository currently carries four packages:
+
+| Package | Version | Architectures | What it does |
+| --- | --- | --- | --- |
+| `x-cmd` | 0.9.9 | all | x-cmd itself: a bootstrapper for 1000+ command line tools (a POSIX shell library) |
+| `spinip` | 0.4.1 | amd64 / arm64 | Speed-pin the fastest edge IPs into `/etc/hosts` (a zero-daemon Zig CLI) |
+| `token-actuary` | 0.1.2 | amd64 / arm64 | Audit LLM API tokens and usage |
+| `zhhz` | 0.8.4 | amd64 / arm64 | Simplified/Traditional Chinese conversion (a pure-Rust OpenCC reimplementation) |
+
+```sh
+sudo apt install -y x-cmd          # the toolkit itself
+sudo apt install -y spinip         # pin the fastest IPs
+sudo apt install -y token-actuary  # token audit
+sudo apt install -y zhhz           # Chinese conversion
+```
+
+A specific version (the index keeps history):
+
+```sh
+sudo apt install -y spinip=0.3.0
+```
+
+---
+
+## How to use it
+
+### x-cmd (the toolkit)
+
+x-cmd is a POSIX shell library plus a bootstrapper for 1000+ commands. After
+installing, it is available in **new shells**:
+
+```sh
+x --version          # version
+x --help             # overview
+```
+
+To use it in the shell you are already in (without reopening the terminal):
+
+```sh
+. ~/.x-cmd.root/X
+```
+
+After that `x <command>` reaches a thousand tools — e.g. `x gh`, `x jq`, `x curl`.
+See <https://x-cmd.com> and `x-cmd/CLAUDE.md` for details.
+
+### spinip (pin the fastest IPs)
+
+Zero daemon: it benchmarks the edge endpoints once and writes the fastest into
+`/etc/hosts`.
+
+```sh
+spinip --version
+spinip --help
+```
+
+⚠️ it **modifies `/etc/hosts`**, so it needs root. Use a dry-run option first.
+It targets Anycast / multi-homed endpoints — one hostname resolving to different
+IPs, where you want the fastest one pinned.
+
+### token-actuary (token audit)
+
+```sh
+token-actuary --version
+token-actuary --help
+```
+
+Reports what each LLM API token costs and where it is spent.
+
+### zhhz (Chinese conversion)
+
+```sh
+zhhz --from cn-s --to cn-tw <<< '简体中文'   # → 簡體中文
+zhhz --help
+```
+
+---
+
+## Verify a package yourself (if you would rather not use `trusted=yes`)
+
+`[trusted=yes]` tells apt to skip signature verification (the repository is not
+yet signed with the official private key). To check by hand, download the `.deb`
+and compare its SHA-256:
+
+```sh
+# the SHA256 in the index (one file per architecture)
+curl -fsSL https://www.x-cmd.com/deb/dists/stable/main/binary-amd64/Packages | grep -A5 '^Package: spinip$'
+
+# download and check
+curl -fLO https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/spinip_0.4.1_amd64.deb
+sha256sum spinip_0.4.1_amd64.deb
+sudo apt install ./spinip_0.4.1_amd64.deb
+```
+
+The public key lives in `keys/x-cmd-official-signkey.asc` (also at
+`https://www.x-cmd.com/deb/keys/x-cmd-official-signkey.asc`); the official
+private key only exists in CI ⇒ the official signatures for the index and the
+packages are not published yet. See [`docs/2-security/`](docs/2-security/en.md).
+
+---
+
+## Upgrade and remove
+
+```sh
+sudo apt update && sudo apt upgrade      # upgrade
+sudo apt remove x-cmd                   # remove (same for the others)
+sudo rm /etc/apt/sources.list.d/x-cmd.list   # drop the source
+```
+
+---
+
 ## Repository layout
 
 ```

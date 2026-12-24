@@ -43,6 +43,114 @@ x --version
 
 ---
 
+## 能装什么
+
+这个仓现在有四个包：
+
+| 包 | 版本 | 架构 | 干什么 |
+| --- | --- | --- | --- |
+| `x-cmd` | 0.9.9 | all | x-cmd 本体：一千多个命令行工具的引导器（POSIX shell 库） |
+| `spinip` | 0.4.1 | amd64 / arm64 | 把最快的边缘 IP 钉进 `/etc/hosts`（零守护进程的 Zig CLI） |
+| `token-actuary` | 0.1.2 | amd64 / arm64 | 审计 LLM API 的 token 与用量 |
+| `zhhz` | 0.8.4 | amd64 / arm64 | 简繁转换（纯 Rust 重写的 OpenCC） |
+
+```sh
+sudo apt install -y x-cmd          # 本体
+sudo apt install -y spinip         # 钉 IP
+sudo apt install -y token-actuary  # token 审计
+sudo apt install -y zhhz           # 简繁转换
+```
+
+装指定版本（索引里留了历史版本）：
+
+```sh
+sudo apt install -y spinip=0.3.0
+```
+
+---
+
+## 怎么用
+
+### x-cmd（本体）
+
+`x-cmd` 是一套 POSIX shell 库 + 上千个命令的引导器。装完在**新开的 shell** 里可用：
+
+```sh
+x --version          # 看版本
+x --help             # 总览
+```
+
+要在当前 shell 里立刻用（不重开终端）：
+
+```sh
+. ~/.x-cmd.root/X
+```
+
+然后 `x <命令>` 就能调用上千个工具，比如 `x gh`、`x jq`、`x curl`。
+细节见 <https://x-cmd.com> 与 `x-cmd/CLAUDE.md`。
+
+### spinip（钉 IP）
+
+零守护进程：跑一次，测出各边缘节点的速度，把最快的写进 `/etc/hosts`。
+
+```sh
+spinip --version
+spinip --help
+```
+
+⚠️ 它会**改 `/etc/hosts`**，需要 root 权限；用完可以用 `--dry-run` 之类选项先看。
+它面向 Anycast / 多归属端点的场景 —— 同一个域名解析到不同 IP，用它把最快的那个钉住。
+
+### token-actuary（token 审计）
+
+```sh
+token-actuary --version
+token-actuary --help
+```
+
+用来盘 LLM API 的 token 花费与去向。
+
+### zhhz（简繁转换）
+
+```sh
+zhhz --from cn-s --to cn-tw <<< '简体中文'   # → 簡體中文
+zhhz --help
+```
+
+---
+
+## 自己核对包（不想 trusted=yes 时）
+
+`[trusted=yes]` 让 apt 跳过签名校验（仓库目前未用官方私钥签名）。
+想自己核对，就下 `.deb` 后比 SHA-256：
+
+```sh
+# 索引里的 SHA256（每个架构一份）
+curl -fsSL https://www.x-cmd.com/deb/dists/stable/main/binary-amd64/Packages | grep -A5 '^Package: spinip$'
+
+# 下包并核对
+curl -fLO https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/spinip_0.4.1_amd64.deb
+sha256sum spinip_0.4.1_amd64.deb
+sudo apt install ./spinip_0.4.1_amd64.deb
+```
+
+公钥在 `keys/x-cmd-official-signkey.asc`（也能从
+`https://www.x-cmd.com/deb/keys/x-cmd-official-signkey.asc` 取），
+官方私钥只在 CI 里 ⇒ 索引与包的官方签名还没上线，见
+[`docs/2-security/`](docs/2-security/cn.md)。
+
+---
+
+## 升级与卸载
+
+```sh
+sudo apt update && sudo apt upgrade      # 升级
+sudo apt remove x-cmd                   # 卸载（其它包同理）
+sudo rm /etc/apt/sources.list.d/x-cmd.list   # 不想用了就删源
+```
+
+---
+
 ## 仓库布局
 
 ```

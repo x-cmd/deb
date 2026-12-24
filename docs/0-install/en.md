@@ -62,6 +62,75 @@ repo publishes alongside the packages. Piping it through
 `install -m 0644` lands it at the standard APT location with
 the right permissions.
 
+## What you can install
+
+This repository currently carries four packages:
+
+| Package | Version | Architectures | What it does |
+| --- | --- | --- | --- |
+| `x-cmd` | 0.9.9 | all | x-cmd itself: a bootstrapper for 1000+ command line tools (a POSIX shell library) |
+| `spinip` | 0.4.1 | amd64 / arm64 | Speed-pin the fastest edge IPs into `/etc/hosts` (a zero-daemon Zig CLI) |
+| `token-actuary` | 0.1.2 | amd64 / arm64 | Audit LLM API tokens and usage |
+| `zhhz` | 0.8.4 | amd64 / arm64 | Simplified/Traditional Chinese conversion (a pure-Rust OpenCC reimplementation) |
+
+```sh
+sudo apt install -y x-cmd          # the toolkit itself
+sudo apt install -y spinip         # pin the fastest IPs
+sudo apt install -y token-actuary  # token audit
+sudo apt install -y zhhz           # Chinese conversion
+```
+
+A specific version (the index keeps history):
+
+```sh
+sudo apt install -y spinip=0.3.0
+```
+
+## How to use it
+
+### x-cmd (the toolkit)
+
+Available in **new shells** right after installing:
+
+```sh
+x --version
+x --help
+```
+
+To use it in the shell you are already in:
+
+```sh
+. ~/.x-cmd.root/X
+```
+
+After that `x <command>` reaches a thousand tools — e.g. `x gh`, `x jq`, `x curl`.
+
+### spinip (pin the fastest IPs)
+
+Zero daemon: it benchmarks the edge endpoints once and writes the fastest into
+`/etc/hosts`.
+
+```sh
+spinip --version
+spinip --help
+```
+
+⚠️ it **modifies `/etc/hosts`**, so it needs root; try a dry-run option first.
+
+### token-actuary (token audit)
+
+```sh
+token-actuary --version
+token-actuary --help
+```
+
+### zhhz (Chinese conversion)
+
+```sh
+zhhz --from cn-s --to cn-tw <<< '简体中文'   # → 簡體中文
+zhhz --help
+```
+
 ## What gets installed
 
 | Item | Value |

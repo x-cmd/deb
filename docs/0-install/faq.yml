@@ -39,6 +39,42 @@ id: x-deb-0-install
         reference:
           - docs/2-security/en.md
 
+
+      - id: what-packages-are-available
+        question:
+          en: Which packages can I install from this repository?
+          cn: 这个仓里能装哪些包？
+        answer:
+          en: Four: `x-cmd` (the toolkit itself, 0.9.9, Architecture: all), `spinip` (0.4.1, pins the fastest edge IPs into /etc/hosts), `token-actuary` (0.1.2, audits LLM API token usage) and `zhhz` (0.8.4, Simplified/Traditional Chinese conversion). The last three are amd64/arm64.
+          cn: 四个：`x-cmd`（本体 0.9.9，Architecture: all）、`spinip`（0.4.1，把最快的边缘 IP 钉进 /etc/hosts）、`token-actuary`（0.1.2，审计 LLM token 用量）、`zhhz`（0.8.4，简繁转换）。后三个是 amd64/arm64。
+        confidence: 9
+        reference:
+          - docs/0-install/cn.md
+          - docs/0-install/en.md
+
+      - id: install-specific-version
+        question:
+          en: Can I install a specific version?
+          cn: 能装指定版本吗？
+        answer:
+          en: Yes — the index keeps history. `sudo apt install -y spinip=0.3.0`. Note that pacman-style ecosystems differ: pacman's db holds one entry per package name, so it only offers the current version.
+          cn: 能 —— 索引里留着历史版本：`sudo apt install -y spinip=0.3.0`。注意别的生态不一样：pacman 的 db 一个包名只留一个条目，所以只有当前版本。
+        confidence: 8
+        reference:
+          - docs/0-install/cn.md
+
+      - id: how-to-use-x-cmd
+        question:
+          en: How do I actually use x-cmd after installing?
+          cn: 装完 x-cmd 怎么用？
+        answer:
+          en: x-cmd is a POSIX shell library. It works in new shells right away (`x --version`); in the shell you are already in, source it first: `. ~/.x-cmd.root/X`. Then `x <command>` reaches a thousand tools (e.g. `x gh`, `x jq`, `x curl`).
+          cn: x-cmd 是 POSIX shell 库。新开的 shell 里直接可用（`x --version`）；当前 shell 里要先载入：`. ~/.x-cmd.root/X`。之后 `x <命令>` 就能调用上千个工具（如 `x gh`、`x jq`、`x curl`）。
+        confidence: 9
+        reference:
+          - docs/0-install/cn.md
+          - docs/0-install/en.md
+
   - name:
       en: verification
       cn: 验证
