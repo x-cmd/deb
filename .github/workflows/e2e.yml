@@ -53,6 +53,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 注册 qemu（runner 默认不带 arm64 的 binfmt）
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-user-static
+          sudo docker run --privileged --rm tonistiigi/binfmt --install arm64
+
       - name: arm64 容器里装 + 跑 + 断言
         run: |
           set -e
