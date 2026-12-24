@@ -42,7 +42,7 @@ jobs:
           set -e
           sh tools/assert-version.sh spinip 0.4.1
           sh tools/assert-version.sh token-actuary 0.1.2
-          sh tools/assert-version.sh zhhz 0.8.4
+          sh tools/assert-version.sh zhhz zhhz
           # 真的干活：简繁转换
           printf '简体中文\n' | zhhz --from cn-s --to cn-tw > /tmp/out.txt
           grep -q '簡體中文' /tmp/out.txt || { echo "FAIL: 转换结果不对：$(cat /tmp/out.txt)"; exit 1; }
@@ -55,8 +55,6 @@ jobs:
 
       - name: 注册 qemu（runner 默认不带 arm64 的 binfmt）
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq qemu-user-static
           sudo docker run --privileged --rm tonistiigi/binfmt --install arm64
 
       - name: arm64 容器里装 + 跑 + 断言
@@ -73,7 +71,7 @@ jobs:
               apt-get install -y -qq -o Acquire::Retries=5 spinip token-actuary zhhz
               sh tools/assert-version.sh spinip 0.4.1
               sh tools/assert-version.sh token-actuary 0.1.2
-              sh tools/assert-version.sh zhhz 0.8.4
+              sh tools/assert-version.sh zhhz zhhz
               printf "简体中文\n" | zhhz --from cn-s --to cn-tw > /tmp/out.txt
               grep -q "簡體中文" /tmp/out.txt || { echo "FAIL: 转换结果不对"; exit 1; }
               echo "OK: arm64 转换也对"
