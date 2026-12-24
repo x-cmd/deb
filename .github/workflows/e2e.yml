@@ -1,0 +1,74 @@
+# 端到端测试：**装上、真跑起来、断言输出**。
+#
+# 只「下载成功」不算过 —— 每个包里都要跑一次命令，并断言输出对。
+#
+# 平台：
+#   linux-amd64  —— debian:12 容器（apt）
+#   linux-arm64  —— 同上，arm64 容器（qemu 跑）
+name: e2e
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-amd64:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:12
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 装依赖
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq curl ca-certificates git
+
+      - name: 配源并安装
+        run: |
+          set -e
+          curl -fsSL https://www.x-cmd.com/deb/keys/x-cmd-official-signkey.asc \
+            -o /etc/apt/trusted.gpg.d/x-cmd.asc
+          echo "deb [trusted=yes] https://www.x-cmd.com/deb stable main" \
+            > /etc/apt/sources.list.d/x-cmd.list
+          apt-get update -qq
+          apt-get install -y -qq -o Acquire::Retries=5 spinip token-actuary zhhz
+
+      - name: 跑起来并断言
+        run: |
+          set -e
+          sh tools/assert-version.sh spinip 0.4.1
+          sh tools/assert-version.sh token-actuary 0.1.2
+          sh tools/assert-version.sh zhhz 0.8.4
+          # 真的干活：简繁转换
+          printf '简体中文\n' | zhhz --from cn-s --to cn-tw > /tmp/out.txt
+          grep -q '簡體中文' /tmp/out.txt || { echo "FAIL: 转换结果不对：$(cat /tmp/out.txt)"; exit 1; }
+          echo "OK: zhhz 转换 简体中文 → $(cat /tmp/out.txt)"
+
+  linux-arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: arm64 容器里装 + 跑 + 断言
+        run: |
+          set -e
+          docker run --rm --platform linux/arm64 \
+            -v "$PWD:/repo" -w /repo \
+            debian:12 sh -e -c '
+              apt-get update -qq
+              apt-get install -y -qq curl ca-certificates git
+              curl -fsSL https://www.x-cmd.com/deb/keys/x-cmd-official-signkey.asc -o /etc/apt/trusted.gpg.d/x-cmd.asc
+              echo "deb [trusted=yes] https://www.x-cmd.com/deb stable main" > /etc/apt/sources.list.d/x-cmd.list
+              apt-get update -qq
+              apt-get install -y -qq -o Acquire::Retries=5 spinip token-actuary zhhz
+              sh tools/assert-version.sh spinip 0.4.1
+              sh tools/assert-version.sh token-actuary 0.1.2
+              sh tools/assert-version.sh zhhz 0.8.4
+              printf "简体中文\n" | zhhz --from cn-s --to cn-tw > /tmp/out.txt
+              grep -q "簡體中文" /tmp/out.txt || { echo "FAIL: 转换结果不对"; exit 1; }
+              echo "OK: arm64 转换也对"
+            '
