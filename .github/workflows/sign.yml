@@ -19,7 +19,7 @@ on:
         default: x-cmd-0.9.9
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   sign:
