@@ -62,7 +62,8 @@ jobs:
 
       - name: 生成索引
         run: |
-          ./tools/make-index.sh
+          # 扫整个 pool（各架构/各包的子目录都在里面）
+          ./tools/make-index.sh pool/main
           # 包本体不进本仓 ⇒ 生成完清掉
           rm -rf pool
 

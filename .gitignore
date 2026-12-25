@@ -9,3 +9,5 @@
 
 # macOS
 .DS_Store
+dist/
+pool/
