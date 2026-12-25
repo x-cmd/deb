@@ -36,8 +36,9 @@ def protocol_path(fmt, pkg, asset, orig_name):
         return f"Packages/{orig_name}"
     if fmt == "apk":
         # apk 的版本是 pkgver-pkgrel（我们造的都是 -r0）⇒ 路径里带 -r0
-        # 名字用**签好后**的（.x-cmd-signed.apk）
-        return f"{asset['arch']}/{pkg}-{asset['version']}-r0.x-cmd-signed.apk"
+        # **不带 .x-cmd-signed** —— apk 的包我们没签（签名段是 abuild 临时钥匙），
+        # 客户端验的是**索引** ⇒ 路径就是那个普通名字
+        return f"{asset['arch']}/{pkg}-{asset['version']}-r0.apk"
     if fmt == "pacman":
         return orig_name
     if fmt == "conda":
@@ -93,6 +94,19 @@ def upload(repo, tag, path, token):
     req.add_header("Content-Type", "application/octet-stream")
     with urllib.request.urlopen(req, timeout=300) as r:
         return json.load(r)
+
+
+def delete_asset(repo, tag, name, token):
+    """删掉 release 里的某个资产（同名不留两份）。"""
+    rel = api_get(f"https://api.github.com/repos/{repo}/releases/tags/{tag}", token)
+    for a in rel["assets"]:
+        if a["name"] == name:
+            run(["curl", "-fsSL", "-X", "DELETE",
+                 "-H", f"Authorization: Bearer {token}",
+                 "-H", "Accept: application/vnd.github+json",
+                 f"https://api.github.com/repos/{repo}/releases/assets/{a['id']}"])
+            return True
+    return False
 
 
 def main():
