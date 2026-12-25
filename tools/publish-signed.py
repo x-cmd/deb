@@ -36,14 +36,15 @@ def protocol_path(fmt, pkg, asset, orig_name):
         return f"Packages/{orig_name}"
     if fmt == "apk":
         # apk 的版本是 pkgver-pkgrel（我们造的都是 -r0）⇒ 路径里带 -r0
-        return f"{asset['arch']}/{pkg}-{asset['version']}-r0.apk"
+        # 名字用**签好后**的（.x-cmd-signed.apk）
+        return f"{asset['arch']}/{pkg}-{asset['version']}-r0.x-cmd-signed.apk"
     if fmt == "pacman":
         return orig_name
     if fmt == "conda":
-        # 资产名带 subdir 前缀，频道里的文件名不带 ⇒ 去掉前缀
+        # conda 的资产名带 subdir 前缀（release 里同名会互相覆盖）
+        # ⇒ 路径也带前缀：<subdir>/<资产名>
         sub = asset["arch"]
-        name = orig_name[len(sub) + 1:] if orig_name.startswith(sub + "-") else orig_name
-        return f"{sub}/{name}"
+        return f"{sub}/{orig_name}"
     raise SystemExit(f"不认识的格式：{fmt}")
 
 
@@ -178,10 +179,11 @@ def main():
                     res = upload(build_repo, tag, sig, token_for(build_repo))
                     sig_url = res["browser_download_url"]
 
-                # 协议路径要用版本（apk 的路径里带版本）⇒ 版本在 release 上
+                # 协议路径用**签好后的名字**（out_name）：
+                #   路径的最后一段 = release 里的资产名 ⇒ 一一对应，不是两套名字
                 a2 = dict(asset)
                 a2["version"] = rel.get("version")
-                path_key = protocol_path(args.format, pkg, a2, fn)
+                path_key = protocol_path(args.format, pkg, a2, out_name)
                 mapping[path_key] = out_url
                 if sig_url:
                     # 客户端按 <包名>.sig 找签名 ⇒ 那一项也得能取到
