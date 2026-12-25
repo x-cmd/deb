@@ -6,8 +6,8 @@
 # 触发：只有 workflow_dispatch（需要 write 权限，陌生人触发不了）
 #      —— 不用 issue_comment / pull_request_target（公开仓里任何人都能触发，那等于把钥匙摆在陌生人面前）
 #
-# 密钥：environment 级 secret X_CMD_SIGN_KEY（armored GPG 私钥）
-#      签名 job 声明 environment: signing → 可在仓库设置里加"required reviewers"当人工闸门
+# 密钥：**仓库级** secret X_CMD_SIGN_KEY（armored GPG 私钥）
+#      —— 私钥只在 CI 里，本机不落盘。
 name: sign-index
 
 on:
@@ -65,6 +65,8 @@ jobs:
           rm -rf pool
 
       - name: 签名
+        env:
+          X_CMD_SIGN_KEY: ${{ secrets.X_CMD_SIGN_KEY }}
         run: |
           ./tools/sign.sh detach dists/stable/Release.gpg dists/stable/Release
           ./tools/sign.sh clear  dists/stable/InRelease dists/stable/Release
