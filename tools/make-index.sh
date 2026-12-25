@@ -6,7 +6,10 @@
 set -e
 cd "$(dirname "$0")/.."
 
-apt-ftparchive packages pool/main/x > /tmp/all-Packages
+# 包目录：默认 pool/main/x（产物由 CI 从 release 下载后摆进来；
+# **包本体不进这个仓** ⇒ 索引生成完要清掉）
+POOL="${1:-pool/main/x}"
+apt-ftparchive packages "$POOL" > /tmp/all-Packages
 
 for a in all amd64 arm64 armhf i386; do
     d="dists/stable/main/binary-$a"

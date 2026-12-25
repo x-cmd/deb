@@ -12,6 +12,11 @@ name: sign-index
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "产物所在的 release tag"
+        required: false
+        default: x-cmd-0.9.9
 
 permissions:
   contents: read
@@ -19,7 +24,6 @@ permissions:
 jobs:
   sign:
     runs-on: ubuntu-24.04
-    environment: signing
     permissions:
       contents: write
     steps:
@@ -35,8 +39,30 @@ jobs:
           git fetch -q --depth=1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
 
+      - name: 取产物（包在 release 里，不进本仓）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -e
+          TAG="${TAG:-x-cmd-0.9.9}"
+          mkdir -p dist/debs
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*.deb' --dir dist/debs
+          # 摆成 apt 认识的 pool 结构：pool/main/<首字母>/<包名>/
+          for f in dist/debs/*.deb; do
+            base="$(basename "$f" .deb)"
+            name="${base%%_*}"
+            mkdir -p "pool/main/${name%${name#?}}/$name"
+            cp "$f" "pool/main/${name%${name#?}}/$name/$base.deb"
+          done
+          find pool -name '*.deb' | head -10
+
       - name: 生成索引
-        run: ./tools/make-index.sh
+        run: |
+          ./tools/make-index.sh
+          # 包本体不进本仓 ⇒ 生成完清掉
+          rm -rf pool
 
       - name: 签名
         run: |
