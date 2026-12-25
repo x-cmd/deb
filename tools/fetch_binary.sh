@@ -26,9 +26,12 @@ trap 'rm -rf "$WORK"' EXIT
 
 archive="$WORK/archive"
 if command -v curl >/dev/null 2>&1; then
-    curl -fsSL --retry 3 --retry-delay 2 -o "$archive" "$url"
-else
+    curl -fsSL --http1.1 --retry 3 --retry-delay 2 -o "$archive" "$url"
+elif command -v wget >/dev/null 2>&1; then
     wget -q -O "$archive" "$url"
+else
+    echo "需要 curl 或 wget" >&2
+    exit 1
 fi
 
 echo "$sha  $archive" | sha256sum -c - >/dev/null || {

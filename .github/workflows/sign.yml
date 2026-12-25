@@ -16,7 +16,7 @@ on:
       tag:
         description: "产物所在的 release tag"
         required: false
-        default: x-cmd-0.9.9
+        default: spinip-0.5.0
 
 permissions:
   contents: write
@@ -47,9 +47,9 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           set -e
-          TAG="${TAG:-x-cmd-0.9.9}"
+          TAG="${TAG:-spinip-0.5.0}"
           mkdir -p dist/debs
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+          gh release download "$TAG" --repo "x-cmd-pkgbuild/spinip" \
             --pattern '*.deb' --dir dist/debs
           # 摆成 apt 认识的 pool 结构：pool/main/<首字母>/<包名>/
           for f in dist/debs/*.deb; do
