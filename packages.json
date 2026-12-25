@@ -6,13 +6,13 @@
     "pool/main/s/spinip/spinip_0.4.1_arm64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/spinip_0.4.1_arm64.deb",
     "pool/main/s/spinip/spinip_0.5.0_amd64.deb": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip_0.5.0_amd64.deb",
     "pool/main/s/spinip/spinip_0.5.0_arm64.deb": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip_0.5.0_arm64.deb",
-    "pool/main/t/token-actuary/token-actuary_0.1.2_amd64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/token-actuary_0.1.2_amd64.deb",
-    "pool/main/t/token-actuary/token-actuary_0.1.2_arm64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/token-actuary_0.1.2_arm64.deb",
+    "pool/main/t/token-actuary/token-actuary_0.1.2_amd64.deb": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary_0.1.2_amd64.deb",
+    "pool/main/t/token-actuary/token-actuary_0.1.2_arm64.deb": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary_0.1.2_arm64.deb",
     "pool/main/x/x-cmd/x-cmd_0.9.9_all.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/x-cmd_0.9.9_all.deb",
     "pool/main/x/x-resvg-1.0.0~dev/x-resvg_1.0.0~dev_arm64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/x-resvg_1.0.0.dev_arm64.deb",
     "pool/main/x/x-resvg/x-resvg_1.0.0~dev_amd64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/x-resvg_1.0.0.dev_amd64.deb",
     "pool/main/x/x-resvg/x-resvg_1.0.0~dev_arm64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/x-resvg_1.0.0.dev_arm64.deb",
-    "pool/main/z/zhhz/zhhz_0.8.4_amd64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/zhhz_0.8.4_amd64.deb",
-    "pool/main/z/zhhz/zhhz_0.8.4_arm64.deb": "https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/zhhz_0.8.4_arm64.deb"
+    "pool/main/z/zhhz/zhhz_0.8.4_amd64.deb": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz_0.8.4_amd64.deb",
+    "pool/main/z/zhhz/zhhz_0.8.4_arm64.deb": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz_0.8.4_arm64.deb"
   }
 }

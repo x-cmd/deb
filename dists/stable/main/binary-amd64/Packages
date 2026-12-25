@@ -1,35 +1,5 @@
 Package: spinip
 Architecture: amd64
-Version: 0.3.0
-Priority: optional
-Section: utils
-Maintainer: Li Junhao <l@x-cmd.com>
-Filename: pool/main/s/spinip/spinip_0.3.0_amd64.deb
-Size: 481776
-MD5sum: 87497bf1e73a5871fcaf5d1465ad6f24
-SHA1: 5e9098f9ca92d8d0adb7258a34b0564940cfc174
-SHA256: 3af2ababa06675075dcf48fdd8b85279a5e4a54fef09d954dc246c099c4c304f
-SHA512: d278fd9b141a4feede54995a4f2e47e8df9af052d340aabf0d513384aa6142c91dfee41fbe89c5882d69030564fea5884a3a188e8c3ebb94233fa336e08d4f5a
-Homepage: https://www.x-cmd.com
-Description: Speed-pin the fastest edge IPs to your /etc/hosts
-
-Package: spinip
-Architecture: amd64
-Version: 0.4.1
-Priority: optional
-Section: utils
-Maintainer: Li Junhao <l@x-cmd.com>
-Filename: pool/main/s/spinip/spinip_0.4.1_amd64.deb
-Size: 441888
-MD5sum: 32cd0bf5b41c0e9f30e1157c95c3b1df
-SHA1: 7b98330750400d3fc9a9bf48866aa6cb7d2cd95d
-SHA256: 35f2db8312ca5fa79230080dc5ebaa14e449099a3c1a75cd58b5426b04bc2f1d
-SHA512: ed84f586664728a755327ac4ad4e9d9c80a7ae3274d953e09f5d0d85cdbd9e5edce01edcfa6b3d5e5779e6ce92e4e5ba55421f1e575a74aea8915bcccd4d5acc
-Homepage: https://www.x-cmd.com
-Description: Speed-pin the fastest edge IPs to your /etc/hosts
-
-Package: spinip
-Architecture: amd64
 Version: 0.5.0
 Priority: optional
 Section: utils
@@ -50,40 +20,13 @@ Priority: optional
 Section: utils
 Maintainer: Li Junhao <l@x-cmd.com>
 Filename: pool/main/t/token-actuary/token-actuary_0.1.2_amd64.deb
-Size: 3593400
-MD5sum: 4af0299bf2d32fc6803c6c48b3ca32be
-SHA1: 280c305b7554c89642eacf8643a0d8772a753622
-SHA256: 630f3af5643dae2a52c0de7420480a8507646352a06b936c69343ad8878dd7ad
-SHA512: 5c0e2fec9c224d2149fcc0bc00c0610e21514b0e07db7289ac3c442df81de4044b8e7f762e311b823495f7fbb6f6b03366fe6a7fc4fa60cb6934fa99deee4811
+Size: 3581384
+MD5sum: 6fc2e2945220eb81188e76c83122373e
+SHA1: 4ef64c05c16026ffa2409cb416b98953b1f879a8
+SHA256: 580b07e34d8b9cc99f3740bb23f8b0d3918a5ce7fc987444b8cdacdfce364a7e
+SHA512: 8314240ef92554c0f05d9e5b64b176eff22c5b9009aa32a9c9dc34e5bb523a08d3ec78716c7d5e53f9626ff371203338bcf3e79622b97d7cbea2f0a155d01188
 Homepage: https://www.x-cmd.com
 Description: Audit LLM API tokens and usage
-
-Package: x-cmd
-Architecture: all
-Version: 0.9.9
-Maintainer: Li Junhao <l@x-cmd.com>
-Filename: pool/main/x/x-cmd/x-cmd_0.9.9_all.deb
-Size: 4360540
-MD5sum: ad1fc276deb13675071ab29ac1f8e3d6
-SHA1: d8fedbd604ce48ac24dae3acea9987cc8081cee1
-SHA256: 0e0e24f1d67bf69a3f748f8b1c75e091381292a81ebe87b4f2290859dc40a3a9
-SHA512: cef6df22de47bcad617d47905d9230f5af69358f2a6b183e731cfff45090fcc8c47e8233938f9d46ae2b16dc32a08476adafefb5d55b9c8e9a0641442d93bc4c
-Homepage: https://www.x-cmd.com
-Description: Ultimate Integration of POSIX SHELL AWK. A super weapon built for the super engineer
-
-Package: x-resvg
-Architecture: amd64
-Version: 1.0.0~dev
-Maintainer: x-cmd <admin@x-cmd.com>
-Filename: pool/main/x/x-resvg/x-resvg_1.0.0.dev_amd64.deb
-Size: 2281326
-MD5sum: e9ec036760ef644f2fab6192bc0bb24d
-SHA1: 1e0537db3e5d412ae9517048b44ed891cbfa5f45
-SHA256: 9f2c96f10441e8a2eb8c3ac9d8f3b872dc1d09bb5d5abbe76d9215369a227080
-SHA512: 7d75c0f71874073b0534b35e19c2dbc51640b98af1dadf3cff645ffb1b4e794a8be73972bc546084b26d3751e40d92f4699ed33823fee65f23692d0fcf56a889
-Homepage: https://github.com/linebender/resvg
-Description: SVG renderer — rasterizes SVG to PNG/PDF; a Rust core with shims for several hosts.
-X-Cmd-Bin: resvg usvg
 
 Package: zhhz
 Architecture: amd64
@@ -92,11 +35,11 @@ Priority: optional
 Section: utils
 Maintainer: Li Junhao <l@x-cmd.com>
 Filename: pool/main/z/zhhz/zhhz_0.8.4_amd64.deb
-Size: 637552
-MD5sum: 4ee831cb0da33f3a5f6c68ae386cc5e4
-SHA1: e10ebbed5973db2ac100b96514517a29a7447492
-SHA256: e784d1dd293a948012fad1eae86f121f38d774f23bef54455eaaf17c28711aaf
-SHA512: 7a64e97691f8fc28f5f3dfea020566626af6780bc1af0db1570297c98bc613236db34491d9761da001fc9edd859ed0d2016ca8f0a1c450da5f65ef5bbef6a376
+Size: 624840
+MD5sum: 5794db607bba3608775b0100b7d35cf8
+SHA1: 8c49f5107ffc868b915474e6f8100fc40c46cddd
+SHA256: 51ce2c04b890599bbeccef3620cfdfcab81b6bfafa055a6a74d42fa2ac758a4f
+SHA512: ee40f1c755513dad42464e02912fed1736532e5a494eed2623ae319bc8a75a5547849e1554716941583688ea79c8fc59fca9a4efeccda171f784e8028635e610
 Homepage: https://www.x-cmd.com
-Description: Self-contained Simplified/Traditional Chinese converter
+Description: Simplified/Traditional Chinese conversion
 
