@@ -1,9 +1,16 @@
 # x-cmd APT repository  (suite: stable, component: main)
-# Install with:
-#   sudo install -m 0644 x-cmd.list /etc/apt/sources.list.d/x-cmd.list
-#   sudo apt update && sudo apt install -y x-cmd
 #
-# The repository is currently unsigned, so [trusted=yes] is required
-# (the apt equivalent of gpgcheck=0). Drop [trusted=yes] once a GPG key
-# is published.
-deb [trusted=yes] https://www.x-cmd.com/deb/ stable main
+# 1) 装公钥（仓库已签名）
+#    sudo install -d -m 0755 /etc/apt/keyrings
+#    curl -fsSL https://www.x-cmd.com/deb/keys/x-cmd-official-signkey.asc \
+#      | sudo gpg --dearmor -o /etc/apt/keyrings/x-cmd-archive-keyring.gpg
+#
+# 2) 加源
+#    sudo install -m 0644 x-cmd.list /etc/apt/sources.list.d/x-cmd.list
+#
+# 3) 装
+#    sudo apt update && sudo apt install -y x-cmd
+#
+# 索引（InRelease）是用仓里的 GPG key 签名的 ⇒ apt 会验签；
+# 装不上的话报 "NO_PUBKEY"，说明公钥没装对（看第 1 步）。
+deb [signed-by=/etc/apt/keyrings/x-cmd-archive-keyring.gpg] https://www.x-cmd.com/deb/ stable main
