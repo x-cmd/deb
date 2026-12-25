@@ -118,7 +118,7 @@ def main():
             if not args.app_token_cmd:
                 raise SystemExit("要传回别的 org ⇒ 得给 --app-token-cmd")
             # 命令要拆成 argv（一个字符串会被当成程序名 ⇒ FileNotFoundError）
-            tokens[repo] = run(args.app_token_cmd.split() + [repo]).stdout.strip()
+            tokens[repo] = run(args.app_token_cmd.split() + [repo]).strip()
         return tokens[repo]
 
     mapping = {}
