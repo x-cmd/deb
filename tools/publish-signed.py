@@ -132,47 +132,60 @@ def main():
                 fn = asset["file"]
                 url = asset["download"]
                 dest = stage / fn
-                if not dest.exists():
-                    print(f"取 {pkg} {rel['version']} {fn}")
-                    with urllib.request.urlopen(url, timeout=300) as r, open(dest, "wb") as f:
-                        f.write(r.read())
                 want = asset.get("sha256")
-                if want:
-                    got = sha256_file(dest)
-                    if got != want:
-                        raise SystemExit(f"sha256 不符：{fn}\n  期望 {want}\n  实际 {got}")
+                want_size = asset.get("size")
+                for attempt in (1, 2):
+                    if not dest.exists():
+                        print(f"取 {pkg} {rel['version']} {fn}")
+                        with urllib.request.urlopen(url, timeout=300) as r, open(dest, "wb") as f:
+                            f.write(r.read())
+                    # 大小先对（截断的下载是最常见的错），再对 sha256
+                    if want_size and dest.stat().st_size != want_size:
+                        print(f"  大小不符，重下：{fn}")
+                        dest.unlink()
+                        continue
+                    if want and sha256_file(dest) != want:
+                        print(f"  sha256 不符，重下：{fn}")
+                        dest.unlink()
+                        continue
+                    break
+                else:
+                    raise SystemExit(f"取不到 {fn}（大小或 sha256 一直对不上）")
 
                 out_url = url
                 out_name = fn
-                if args.sign != "none":
+                sig_url = None
+                if args.sign == "rpm":
+                    # rpm 的签名**在包里面** ⇒ 另存一份签好的，包名带标记
+                    keyuid = os.environ.get("SIGN_KEYUID", "")
+                    if not keyuid:
+                        raise SystemExit("要签 rpm ⇒ 得给 SIGN_KEYUID（钥匙的 uid）")
                     out_name = fn.rsplit(".", 1)[0] + ".x-cmd-signed." + fn.rsplit(".", 1)[1]
                     signed = stage / out_name
-                    if args.sign == "rpm":
-                        keyuid = os.environ.get("SIGN_KEYUID", "")
-                        if not keyuid:
-                            raise SystemExit("要签 rpm ⇒ 得给 SIGN_KEYUID（钥匙的 uid）")
-                        run(["rpm", "--define", "_signature gpg", "--define", f"_gpg_name {keyuid}",
-                             "--define", "__gpg /usr/bin/gpg", "--define", "_gpg_path " + os.environ.get("GNUPGHOME", ""),
-                             "--addsign", str(dest)])
-                        signed.write_bytes(dest.read_bytes())
-                    else:  # gpg 分离签名
-                        run(["gpg", "--batch", "--yes", "-u", os.environ.get("SIGN_FPR", ""),
-                             "--detach-sign", "-o", str(signed), str(dest)])
+                    run(["rpm", "--define", "_signature gpg", "--define", f"_gpg_name {keyuid}",
+                         "--define", "__gpg /usr/bin/gpg", "--define", "_gpg_path " + os.environ.get("GNUPGHOME", ""),
+                         "--addsign", str(dest)])
+                    signed.write_bytes(dest.read_bytes())
                     print(f"传 {pkg} {out_name} → {build_repo}")
                     res = upload(build_repo, tag, signed, token_for(build_repo))
                     out_url = res["browser_download_url"]
+                elif args.sign == "gpg":
+                    # 分离签名（pacman）：**包本身不签名**，签名是 <包名>.sig
+                    sig = stage / (fn + ".sig")
+                    run(["gpg", "--batch", "--yes", "-u", os.environ.get("SIGN_FPR", ""),
+                         "--detach-sign", "-o", str(sig), str(dest)])
+                    print(f"传 {pkg} {sig.name} → {build_repo}")
+                    res = upload(build_repo, tag, sig, token_for(build_repo))
+                    sig_url = res["browser_download_url"]
 
                 # 协议路径要用版本（apk 的路径里带版本）⇒ 版本在 release 上
                 a2 = dict(asset)
                 a2["version"] = rel.get("version")
                 path_key = protocol_path(args.format, pkg, a2, fn)
                 mapping[path_key] = out_url
-                if args.sign != "none" and args.format == "pacman":
+                if sig_url:
                     # 客户端按 <包名>.sig 找签名 ⇒ 那一项也得能取到
-                    sig = stage / (out_name + ".sig")
-                    if sig.exists():
-                        res = upload(build_repo, tag, sig, token_for(build_repo))
-                        mapping[path_key + ".sig"] = res["browser_download_url"]
+                    mapping[path_key + ".sig"] = sig_url
 
     section = args.section or args.format
     out = pathlib.Path(args.out)
