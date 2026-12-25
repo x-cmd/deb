@@ -1,22 +1,31 @@
-# 给本仓的索引签名。
+# 把**工厂造好的包**收进 deb 生态：建索引 → 签索引 → 收录。
+#
+# 分工：
+#   工厂（x-cmd-pkgbuild/<pkg>）造包 —— **不签名**（deb 的客户端只验索引，
+#   包本身不签；而且私钥搬不动，签名只能在有钥匙的仓里做）。
+#   本仓只负责：取包 → 建索引 → 签索引 → 收录。
+#
+# **按事实循环**：包名不在 workflow 里 —— 事实（x-cmd/pkgbuild 的 metadata）说
+# 有哪些包、哪些版本、什么格式、sha256 是多少。加一个包，这儿一个字都不用改。
 #
 # 零 uses: —— 不用任何 action（含自家的），也没有第三方供应链面；
 # workflow 就是纯 shell，人人可读可审。
 #
-# 触发：只有 workflow_dispatch（需要 write 权限，陌生人触发不了）
-#      —— 不用 issue_comment / pull_request_target（公开仓里任何人都能触发，那等于把钥匙摆在陌生人面前）
+# 触发：workflow_dispatch（需要 write 权限，陌生人触发不了）+ 每天定时（补跑）
 #
 # 密钥：**仓库级** secret X_CMD_SIGN_KEY（armored GPG 私钥）
 #      —— 私钥只在 CI 里，本机不落盘。
+#
+# 产物：
+#   dists/stable/            索引（Packages + Release）
+#   dists/stable/InRelease   clearsign（客户端验这个）
+#   packages.json            映射表：pool/main/<字母>/<包名>/<文件> → release 资产
 name: sign-index
 
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "产物所在的 release tag"
-        required: false
-        default: spinip-0.5.0
+  schedule:
+    - cron: "23 4 * * *"
 
 permissions:
   contents: write
@@ -30,7 +39,7 @@ jobs:
       - name: 装工具
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq apt-utils createrepo-c
+          sudo apt-get install -y -qq apt-utils gnupg
 
       - name: 取源码（代替 actions/checkout）
         env:
@@ -41,20 +50,43 @@ jobs:
           git fetch -q --depth=1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
 
-      - name: 取产物（包在 release 里，不进本仓）
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
+      - name: 取事实（谁造了什么包）
         run: |
           set -e
-          TAG="${TAG:-spinip-0.5.0}"
+          curl -fsSL https://raw.githubusercontent.com/x-cmd/pkgbuild/main/metadata/packages.json \
+            -o /tmp/facts.json
+          python3 -c "import json;d=json.load(open('/tmp/facts.json'));print('包：',', '.join(sorted(d.get('packages',{}))))"
+
+      - name: 取包（按事实，核 sha256）
+        run: |
+          set -e
           mkdir -p dist/debs
-          gh release download "${{ inputs.tag }}" --repo "x-cmd-pkgbuild/spinip" \
-            --pattern '*.deb' --dir dist/debs || true
-          # 历史产物仍在本仓的 release 里（迁移完就能去掉这一条）
-          gh release download "x-cmd-0.9.9" --repo "$GITHUB_REPOSITORY" \
-            --pattern '*.deb' --dir dist/debs || true
-          # 摆成 apt 认识的 pool 结构：pool/main/<首字母>/<包名>/
+          python3 - <<'PY'
+          import hashlib, json, pathlib, urllib.request
+          facts = json.load(open("/tmp/facts.json"))
+          out = pathlib.Path("dist/debs"); out.mkdir(parents=True, exist_ok=True)
+          def sha(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          for pkg, p in facts.get("packages", {}).items():
+              for rel in p.get("releases", []):
+                  for a in rel.get("assets", []):
+                      if a.get("format") != "deb":
+                          continue
+                      dest = out / a["file"]
+                      if not dest.exists():
+                          print("取", pkg, a["file"])
+                          with urllib.request.urlopen(a["download"], timeout=300) as r:
+                              dest.write_bytes(r.read())
+                      want = a.get("sha256")
+                      if want and sha(dest) != want:
+                          raise SystemExit(f"sha256 不符：{a['file']}")
+          PY
+          ls dist/debs
+
+      - name: 摆成 apt 认识的 pool 结构 + 建索引
+        run: |
+          set -e
+          mkdir -p pool
           for f in dist/debs/*.deb; do
             base="$(basename "$f" .deb)"
             name="${base%%_*}"
@@ -62,25 +94,33 @@ jobs:
             cp "$f" "pool/main/${name%${name#?}}/$name/$base.deb"
           done
           find pool -name '*.deb' | head -10
-
-      - name: 生成索引
-        run: |
-          # 扫整个 pool（各架构/各包的子目录都在里面）
           ./tools/make-index.sh pool/main
           # 包本体不进本仓 ⇒ 生成完清掉
           rm -rf pool
 
-      - name: 签名
+      - name: 签索引
         env:
           X_CMD_SIGN_KEY: ${{ secrets.X_CMD_SIGN_KEY }}
         run: |
           ./tools/sign.sh detach dists/stable/Release.gpg dists/stable/Release
           ./tools/sign.sh clear  dists/stable/InRelease dists/stable/Release
 
-      - name: 提交
+      - name: 更新映射表（协议路径 → 工厂 release 的资产）
+        run: |
+          set -e
+          python3 tools/publish-signed.py \
+            --facts /tmp/facts.json \
+            --format deb --sign none \
+            --repo-owner x-cmd-pkgbuild \
+            --stage dist/stage \
+            --out packages.json --section deb
+
+      - name: 提交（索引 + 映射表）
         run: |
           git config user.name "edwinjhlee"
           git config user.email "edwin.jh.lee@gmail.com"
           git add -A
-          git commit -m "签名：更新索引" || exit 0
+          git commit -m "签名：更新索引与映射表" || exit 0
+          # 远端可能已经前进（别的 workflow 也往 main 提交）⇒ 先拉再推
+          git pull -q --rebase origin main || true
           git push origin HEAD:main
