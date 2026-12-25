@@ -49,8 +49,11 @@ jobs:
           set -e
           TAG="${TAG:-spinip-0.5.0}"
           mkdir -p dist/debs
-          gh release download "$TAG" --repo "x-cmd-pkgbuild/spinip" \
-            --pattern '*.deb' --dir dist/debs
+          gh release download "${{ inputs.tag }}" --repo "x-cmd-pkgbuild/spinip" \
+            --pattern '*.deb' --dir dist/debs || true
+          # 历史产物仍在本仓的 release 里（迁移完就能去掉这一条）
+          gh release download "x-cmd-0.9.9" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*.deb' --dir dist/debs || true
           # 摆成 apt 认识的 pool 结构：pool/main/<首字母>/<包名>/
           for f in dist/debs/*.deb; do
             base="$(basename "$f" .deb)"
