@@ -6,10 +6,10 @@ Section: utils
 Maintainer: Li Junhao <l@x-cmd.com>
 Filename: pool/main/s/spinip/spinip_0.5.0_amd64.deb
 Size: 480912
-MD5sum: faa4fd660fa8e3a6e71f9aeb58bc516c
-SHA1: 37a04467e002e690e356b13f52a60c70ec54307c
-SHA256: d4e34bf38fe5d4576e2a019a760d52f66009d94258f0b0f4124a629715cf0667
-SHA512: b06875030c77cd982e32d00a3a32497c643a8aa56035b6cdaa0d54652f8ed81fb2ddbc5f8adbb870bc2fe2de2f391af3ae9fea2e278f62d5e6ce495528e31582
+MD5sum: 8c43b841194558f41bd6e71f229520f8
+SHA1: c32adb36ad0d59aa0e59ffc818cb94def08daf45
+SHA256: c95eb9752a622ae5a50c1b1e3ac5a2f639cc4387359eaf483672541d36958a99
+SHA512: 152ea7f2f080741a783ff7429d304028a8460925d18b1a922efa19e740f08088e2829602523d203a439d461c1c2a7ef8a7563c43a830837e303e92953de3b45e
 Homepage: https://www.x-cmd.com
 Description: Speed-pin the fastest edge IPs into /etc/hosts
 
@@ -20,11 +20,11 @@ Priority: optional
 Section: utils
 Maintainer: Li Junhao <l@x-cmd.com>
 Filename: pool/main/t/token-actuary/token-actuary_0.1.2_amd64.deb
-Size: 3581384
-MD5sum: 6fc2e2945220eb81188e76c83122373e
-SHA1: 4ef64c05c16026ffa2409cb416b98953b1f879a8
-SHA256: 580b07e34d8b9cc99f3740bb23f8b0d3918a5ce7fc987444b8cdacdfce364a7e
-SHA512: 8314240ef92554c0f05d9e5b64b176eff22c5b9009aa32a9c9dc34e5bb523a08d3ec78716c7d5e53f9626ff371203338bcf3e79622b97d7cbea2f0a155d01188
+Size: 3592804
+MD5sum: e1217da1c77fa2331df80328a7cadc17
+SHA1: d3520220f391896fdd4a073e3822b6a816fcf514
+SHA256: 2a6a8e184d4e1a09560052e9ece1afcb4573c73406a3d06ab39682c09f928dfe
+SHA512: 63fd6b9f6e290910f873cdd6ed71040fcd770a1303e1fd5b1f2a8d715dc001e546284e29b662de7fb9b19ec6655030939a6b7d9c16a1507d3cd44d7f0c04642c
 Homepage: https://www.x-cmd.com
 Description: Audit LLM API tokens and usage
 
@@ -35,11 +35,11 @@ Priority: optional
 Section: utils
 Maintainer: Li Junhao <l@x-cmd.com>
 Filename: pool/main/z/zhhz/zhhz_0.8.4_amd64.deb
-Size: 624840
-MD5sum: 5794db607bba3608775b0100b7d35cf8
-SHA1: 8c49f5107ffc868b915474e6f8100fc40c46cddd
-SHA256: 51ce2c04b890599bbeccef3620cfdfcab81b6bfafa055a6a74d42fa2ac758a4f
-SHA512: ee40f1c755513dad42464e02912fed1736532e5a494eed2623ae319bc8a75a5547849e1554716941583688ea79c8fc59fca9a4efeccda171f784e8028635e610
+Size: 624728
+MD5sum: 884408aefb79c388198ccd38e3bf814e
+SHA1: 2d2878bfaa0f471ee02dfa76be27885ee6083056
+SHA256: 5a9fca0014250e2fa6271e6513b77d2aae92c65413a6ace3f8faa6d8a09888d1
+SHA512: 4bd128887431f5d376b57545b9668714590f56196f9061598a6f1f021c29818a1cacaf2fa00a6e4025ce064c3e066fd6317d3ffe32ba4ba4e8526f8568f54c42
 Homepage: https://www.x-cmd.com
 Description: Simplified/Traditional Chinese conversion
 

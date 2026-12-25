@@ -5,11 +5,11 @@ Priority: optional
 Section: utils
 Maintainer: Li Junhao <l@x-cmd.com>
 Filename: pool/main/s/spinip/spinip_0.5.0_arm64.deb
-Size: 440784
-MD5sum: 9a50f6d4d3227fd1c6b57e58274592e2
-SHA1: 1aaf6e5532f87f6f48c45ca5eaf609d9cae10f11
-SHA256: b6934fbdf309c579fb2b710a5eeca898847a0bfc3ff0fc0c20de040fd5b2ba4e
-SHA512: 041879698eb546ff405ba40cbad16d37afb7f559fbcf7cc25634d0591a2f44a6051f8d294d3c2ad13829525d8899be94969f6c6d47cfd0fc29c154b82ff25c92
+Size: 440612
+MD5sum: 156eae6635a83770a295adf005b7ab42
+SHA1: 2ff5c86d1974d608c72ad2d09289ec5307620749
+SHA256: 1ce563a089a357dcf563ad8ebe7c90e16b6d83aa04833b403b8dc9d2616c4fe5
+SHA512: 98db7078dbf8cfb4bb11093dfcff41129443d62be16fa36a02c30be76c478e5402071ada134f9137cebc9f2d144777fd95a1c35be2c6a9210d559c8e6037bcc4
 Homepage: https://www.x-cmd.com
 Description: Speed-pin the fastest edge IPs into /etc/hosts
 
@@ -20,11 +20,11 @@ Priority: optional
 Section: utils
 Maintainer: Li Junhao <l@x-cmd.com>
 Filename: pool/main/t/token-actuary/token-actuary_0.1.2_arm64.deb
-Size: 3382836
-MD5sum: e38cbc678fb741b0edc251fc20a3440d
-SHA1: 0f79aa90fae72f5a74246824b444e8ee96255cd1
-SHA256: 4a17981e3a8c4beb12b8414f426ca739eddca489d12fe22c323251fb7933b589
-SHA512: 0c3f2c913187ceb9516ae40d3ab8b6f1593e994a854f9afc35f2eb062dc98206ba63e0d9696983b02494e9d2aeda1cd0f24f698c54cd915098fc0eb99bf439fc
+Size: 3371716
+MD5sum: 44393f2088997ecba6e45953a06db441
+SHA1: a9ccf011af6954fb84d931dae743cac817a2730a
+SHA256: aabfbfc30cb1f6dca399ec0a31832a82e6fdb131bd31f804edd2edfce91ab5dc
+SHA512: 1c3e8dc44ee73a2f049a9e0a5b2045177bbf5badc1663f28678b562db474e9280ef15f160238c9497fdb1eeaa2d09641fb582117a3339d08cae530d9d943a65d
 Homepage: https://www.x-cmd.com
 Description: Audit LLM API tokens and usage
 
@@ -35,11 +35,11 @@ Priority: optional
 Section: utils
 Maintainer: Li Junhao <l@x-cmd.com>
 Filename: pool/main/z/zhhz/zhhz_0.8.4_arm64.deb
-Size: 590884
-MD5sum: 4f9755fb32edf6c58fa9c725f144aeba
-SHA1: dc15adaf78fed528da4e1f02f9c2c5c5e42032bf
-SHA256: d5b22b32420f1e9b2d820028f3f9fc64ba3527de0c9a77f2d6071066ccd1d0a2
-SHA512: b63e9d3134e2c6e7fd8103ff31c3c60ee0b4d3be888c613c8e2df16f6bbf3732edef04c22395655b3260dcba80ed83da79dc3f4e639162c258eea72895490c51
+Size: 590584
+MD5sum: 884101af101c956b3e9c80274666030f
+SHA1: d95ebd38c7dc19bec159dfb660e93936639e9cae
+SHA256: cd613e3ed86e2f169f4d04a8390718dbadb181b294b54f72dd510dcdfc71f397
+SHA512: 1d1d17eb583fe998e544853f99e54c29bf921c9710a045ee65d07a6fbd0d1a0c75ed9b2f1bb947c8e1344fc5d71504440979f234c3f0fb3cc58a73f0c2d52a9a
 Homepage: https://www.x-cmd.com
 Description: Simplified/Traditional Chinese conversion
 
