@@ -53,7 +53,8 @@ jobs:
       - name: 取事实（谁造了什么包）
         run: |
           set -e
-          curl -fsSL https://raw.githubusercontent.com/x-cmd/pkgbuild/main/metadata/packages.json \
+          # 加个时间戳 ⇒ 绕过 raw 的 CDN 缓存（事实刚更新时不会拿到旧的）
+          curl -fsSL "https://raw.githubusercontent.com/x-cmd/pkgbuild/main/metadata/packages.json?t=$(date +%s)" \
             -o /tmp/facts.json
           python3 -c "import json;d=json.load(open('/tmp/facts.json'));print('包：',', '.join(sorted(d.get('packages',{}))))"
 
