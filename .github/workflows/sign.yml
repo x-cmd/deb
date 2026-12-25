@@ -58,37 +58,22 @@ jobs:
             -o /tmp/facts.json
           python3 -c "import json;d=json.load(open('/tmp/facts.json'));print('包：',', '.join(sorted(d.get('packages',{}))))"
 
-      - name: 取包（按事实，核 sha256）
+      - name: 取包（按事实，核 sha256）+ 更新映射表
         run: |
           set -e
-          mkdir -p dist/debs
-          python3 - <<'PY'
-          import hashlib, json, pathlib, urllib.request
-          facts = json.load(open("/tmp/facts.json"))
-          out = pathlib.Path("dist/debs"); out.mkdir(parents=True, exist_ok=True)
-          def sha(p):
-              return hashlib.sha256(p.read_bytes()).hexdigest()
-          for pkg, p in facts.get("packages", {}).items():
-              for rel in p.get("releases", []):
-                  for a in rel.get("assets", []):
-                      if a.get("format") != "deb":
-                          continue
-                      dest = out / a["file"]
-                      if not dest.exists():
-                          print("取", pkg, a["file"])
-                          with urllib.request.urlopen(a["download"], timeout=300) as r:
-                              dest.write_bytes(r.read())
-                      want = a.get("sha256")
-                      if want and sha(dest) != want:
-                          raise SystemExit(f"sha256 不符：{a['file']}")
-          PY
-          ls dist/debs
+          # 通用动作：取包、核对 sha256（大小先对，截断的下载会重下）、写映射表
+          python3 tools/publish-signed.py \
+            --facts /tmp/facts.json \
+            --format deb --sign none \
+            --repo-owner x-cmd-pkgbuild \
+            --stage dist/stage \
+            --out packages.json --section deb
 
       - name: 摆成 apt 认识的 pool 结构 + 建索引
         run: |
           set -e
           mkdir -p pool
-          for f in dist/debs/*.deb; do
+          for f in dist/stage/*.deb; do
             base="$(basename "$f" .deb)"
             name="${base%%_*}"
             mkdir -p "pool/main/${name%${name#?}}/$name"
@@ -105,16 +90,6 @@ jobs:
         run: |
           ./tools/sign.sh detach dists/stable/Release.gpg dists/stable/Release
           ./tools/sign.sh clear  dists/stable/InRelease dists/stable/Release
-
-      - name: 更新映射表（协议路径 → 工厂 release 的资产）
-        run: |
-          set -e
-          python3 tools/publish-signed.py \
-            --facts /tmp/facts.json \
-            --format deb --sign none \
-            --repo-owner x-cmd-pkgbuild \
-            --stage dist/stage \
-            --out packages.json --section deb
 
       - name: 提交（索引 + 映射表）
         run: |
