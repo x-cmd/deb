@@ -47,15 +47,23 @@ You should see a `0.9.9` (or newer) version string. Done.
 If you'd rather see every step:
 
 ```sh
-# 1. Add the repository (unsigned for now → [trusted=yes])
+# 1. Install the public key (the repository is signed)
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://www.x-cmd.com/deb/keys/x-cmd-official-signkey.asc \
+  | sudo gpg --dearmor -o /etc/apt/keyrings/x-cmd-archive-keyring.gpg
+
+# 2. Add the repository (signed-by ⇒ apt verifies the index)
 sudo install -m 0644 \
   <(curl -fsSL https://www.x-cmd.com/deb/x-cmd.list) \
   /etc/apt/sources.list.d/x-cmd.list
 
-# 2. Install x-cmd
+# 3. Install
 sudo apt update
 sudo apt install -y x-cmd
 ```
+
+No `[trusted=yes]` — the index is signed with the key from step 1, and apt
+verifies it. If you see `NO_PUBKEY`, the key in step 1 is not in place.
 
 `x-cmd.list` is the canonical sources-list snippet that this
 repo publishes alongside the packages. Piping it through
