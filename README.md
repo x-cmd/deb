@@ -59,7 +59,7 @@ This repository currently carries four packages:
 | Package | Version | Architectures | What it does |
 | --- | --- | --- | --- |
 | `x-cmd` | 0.9.9 | all | x-cmd itself: a bootstrapper for 1000+ command line tools (a POSIX shell library) |
-| `spinip` | 0.4.1 | amd64 / arm64 | Speed-pin the fastest edge IPs into `/etc/hosts` (a zero-daemon Zig CLI) |
+| `spinip` | 0.5.0 | amd64 / arm64 | Speed-pin the fastest edge IPs into `/etc/hosts` (a zero-daemon Zig CLI) |
 | `token-actuary` | 0.1.2 | amd64 / arm64 | Audit LLM API tokens and usage |
 | `zhhz` | 0.8.4 | amd64 / arm64 | Simplified/Traditional Chinese conversion (a pure-Rust OpenCC reimplementation) |
 
@@ -142,9 +142,9 @@ and compare its SHA-256:
 curl -fsSL https://www.x-cmd.com/deb/dists/stable/main/binary-amd64/Packages | grep -A5 '^Package: spinip$'
 
 # download and check
-curl -fLO https://github.com/x-cmd/deb/releases/download/x-cmd-0.9.9/spinip_0.4.1_amd64.deb
-sha256sum spinip_0.4.1_amd64.deb
-sudo apt install ./spinip_0.4.1_amd64.deb
+curl -fLO https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip_0.5.0_amd64.deb
+sha256sum spinip_0.5.0_amd64.deb
+sudo apt install ./spinip_0.5.0_amd64.deb
 ```
 
 The public key lives in `keys/x-cmd-official-signkey.asc` (also at
