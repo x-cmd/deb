@@ -54,7 +54,7 @@ jobs:
         run: |
           set -e
           # 加个时间戳 ⇒ 绕过 raw 的 CDN 缓存（事实刚更新时不会拿到旧的）
-          curl -fsSL "https://raw.githubusercontent.com/x-cmd/pkgbuild/main/metadata/packages.json?t=$(date +%s)" \
+          curl -fsSL --retry 5 --retry-all-errors "https://raw.githubusercontent.com/x-cmd/pkgbuild/main/metadata/packages.json?t=$(date +%s)" \
             -o /tmp/facts.json
           python3 -c "import json;d=json.load(open('/tmp/facts.json'));print('包：',', '.join(sorted(d.get('packages',{}))))"
 
