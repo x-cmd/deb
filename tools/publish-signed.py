@@ -119,6 +119,8 @@ def main():
     ap.add_argument("--stage", default="dist/stage", help="产物落地目录（给建索引用）")
     ap.add_argument("--out", default="packages.json")
     ap.add_argument("--section", default=None, help="映射表里的一段（默认与 --format 相同）")
+    ap.add_argument("--state", default="signed.json",
+                    help="已签记录（包 → 版本 → 指纹 ⇒ 指纹没变就跳过，不重签）")
     args = ap.parse_args()
 
     facts = json.loads(pathlib.Path(args.facts).read_text())
@@ -136,11 +138,27 @@ def main():
             tokens[repo] = run(args.app_token_cmd.split() + [repo]).strip()
         return tokens[repo]
 
+    # 已签记录：包 → 版本 → {fingerprint, url, assets}
+    # ⇒ 指纹没变就**跳过**（签名带时间戳 ⇒ 重签字节就变 ⇒ 资产被替换 ⇒ 缓存乱）
+    state_path = pathlib.Path(args.state)
+    state = json.loads(state_path.read_text()) if state_path.exists() else {}
+    section = args.section or args.format
+    signed_state = state.get(section, {})
+
     mapping = {}
     for pkg, p in facts.get("packages", {}).items():
         build_repo = p.get("build_repo")
         for rel in p.get("releases", []):
             tag = rel.get("tag")
+            version = str(rel.get("version"))
+            fp = rel.get("fingerprint", "")
+            done = signed_state.get(pkg, {}).get(version)
+            if done and done.get("fingerprint") == fp:
+                # 指纹没变 ⇒ 已经签过 ⇒ 不重签（重签字节会变 ⇒ 资产被替换 ⇒ 缓存乱）
+                print(f"跳过 {pkg} {version}（指纹没变，已签过）")
+                for orig, url in (done.get("assets") or {}).items():
+                    mapping[orig] = url
+                continue
             for asset in rel.get("assets", []):
                 if asset.get("format") != args.format:
                     continue
@@ -203,7 +221,6 @@ def main():
                     # 客户端按 <包名>.sig 找签名 ⇒ 那一项也得能取到
                     mapping[path_key + ".sig"] = sig_url
 
-    section = args.section or args.format
     out = pathlib.Path(args.out)
     doc = json.loads(out.read_text()) if out.exists() else {}
     # 合并（历史条目留着）但**只留本生态格式的键**
@@ -219,6 +236,25 @@ def main():
     old_map.update(mapping)
     doc[section] = dict(sorted(old_map.items()))
     out.write_text(json.dumps(doc, indent=2) + "\n")
+
+    # 写已签记录（下次跑：指纹没变的就跳过）
+    for pkg, p in facts.get("packages", {}).items():
+        for rel in p.get("releases", []):
+            version = str(rel.get("version"))
+            fp = rel.get("fingerprint", "")
+            if not fp:
+                continue
+            urls = {k: v for k, v in mapping.items()
+                    if k.endswith(".rpm") or k.endswith(".pkg.tar.zst") or k.endswith(".deb")
+                    or k.endswith(".apk") or k.endswith(".conda")}
+            if urls:
+                signed_state.setdefault(pkg, {})[version] = {
+                    "fingerprint": fp,
+                    "assets": {k: v for k, v in mapping.items() if v in urls.values()},
+                }
+    state[section] = signed_state
+    state_path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+    print(f"已签记录 → {state_path}")
     print(f"映射 {len(mapping)} 条（{section}）")
     for k, v in sorted(mapping.items()):
         print("  ", k, "→", v)
