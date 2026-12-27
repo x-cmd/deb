@@ -2,7 +2,7 @@
   "deb": {
     "spinip": {
       "0.5.0": {
-        "fingerprint": "253bf8191e068b3c982d3367726b7f93209e3ee838cf5ad00956fbb24761e8c0",
+        "fingerprint": "5942c0e81f80a97ffe3d8331707746a6265b4adbe3a88a0c3f9dd6a013d460be",
         "mapping": {
           "pool/main/s/spinip/spinip_0.5.0_amd64.deb": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip_0.5.0_amd64.deb",
           "pool/main/s/spinip/spinip_0.5.0_arm64.deb": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip_0.5.0_arm64.deb"
@@ -21,7 +21,7 @@
     },
     "token-actuary": {
       "0.1.2": {
-        "fingerprint": "52fb334e91d953a2b44e27f69b4857ee4a0d6c29a2ac3c6c2ad93a6bd582e54a",
+        "fingerprint": "5dc21a3826a29e37e22113d9051c45a8746ca82e0f495a946bbac67560802941",
         "mapping": {
           "pool/main/t/token-actuary/token-actuary_0.1.2_amd64.deb": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary_0.1.2_amd64.deb",
           "pool/main/t/token-actuary/token-actuary_0.1.2_arm64.deb": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary_0.1.2_arm64.deb"
@@ -40,7 +40,7 @@
     },
     "zhhz": {
       "0.8.4": {
-        "fingerprint": "8d38bbe15af0546c5d1708175158c3d4da2368d6df784507f1f89271a9e19665",
+        "fingerprint": "45f53b254ea632866b4fde13aaa59ba4dd3ae60ad71657ade8f69701ab423be1",
         "mapping": {
           "pool/main/z/zhhz/zhhz_0.8.4_amd64.deb": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz_0.8.4_amd64.deb",
           "pool/main/z/zhhz/zhhz_0.8.4_arm64.deb": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz_0.8.4_arm64.deb"
@@ -55,6 +55,30 @@
             "published": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz_0.8.4_arm64.deb"
           }
         }
+      }
+    },
+    "fd": {
+      "full": {
+        "fingerprint": "b95a0183e33ce4473aa28551e951ac04973354027fd91946033e275a348856af",
+        "mapping": {},
+        "files": {}
+      }
+    },
+    "resvg": {
+      "dev": {
+        "fingerprint": "f1ee5dc0980e6737e889c4bb51246bff2582392385a3e84d3914b5755888d673",
+        "mapping": {},
+        "files": {}
+      },
+      "v0.51.1": {
+        "fingerprint": "749349635c2c2a0aa6ddb6e95a2f75a435e279b8253919d4f13b4d4ca6823b9a",
+        "mapping": {},
+        "files": {}
+      },
+      "v0.51.0": {
+        "fingerprint": "009718e937233790cffa69fb0e25e8ba469c66ce560beacffa6832c1efed8ff6",
+        "mapping": {},
+        "files": {}
       }
     }
   }
