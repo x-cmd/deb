@@ -2,7 +2,7 @@
   "deb": {
     "spinip": {
       "0.5.0": {
-        "fingerprint": "f04239c8be5f5295e69663e60943a919e68686cad4cdc3a702b8bb30815b4e9b",
+        "fingerprint": "7fbeca51d3eb8007a72865c24c918f2702576c2a417ebdab7b60c60909fb10bf",
         "mapping": {
           "pool/main/s/spinip/spinip_0.5.0_amd64.deb": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip_0.5.0_amd64.deb",
           "pool/main/s/spinip/spinip_0.5.0_arm64.deb": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip_0.5.0_arm64.deb"
@@ -21,7 +21,7 @@
     },
     "token-actuary": {
       "0.1.2": {
-        "fingerprint": "387471a1ab972d4ab010c08539eae97c71f1450287af60eb2f9efa7047eb60d1",
+        "fingerprint": "73bcc366b87aa7dd66c3bf33a708b60dcc7cd3eb3c19f1693d9e769c6e2103a7",
         "mapping": {
           "pool/main/t/token-actuary/token-actuary_0.1.2_amd64.deb": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary_0.1.2_amd64.deb",
           "pool/main/t/token-actuary/token-actuary_0.1.2_arm64.deb": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary_0.1.2_arm64.deb"
@@ -40,7 +40,7 @@
     },
     "zhhz": {
       "0.8.4": {
-        "fingerprint": "41d4bcc20dc7acf27ec25273105014fa519bfb907ffe6f020976a7a97b80dcae",
+        "fingerprint": "c9c221560d1063a29dabfe5fc080dc3539cdb660ef8f8044b9bc93a94fd3251c",
         "mapping": {
           "pool/main/z/zhhz/zhhz_0.8.4_amd64.deb": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz_0.8.4_amd64.deb",
           "pool/main/z/zhhz/zhhz_0.8.4_arm64.deb": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz_0.8.4_arm64.deb"
